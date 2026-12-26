@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DisplayDock.App/DisplayDock.App.csproj" />
+    <Project Path="src/DisplayDock.Core/DisplayDock.Core.csproj" />
+    <Project Path="src/DisplayDock.Infrastructure/DisplayDock.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DisplayDock.Tests/DisplayDock.Tests.csproj" />
+  </Folder>
+</Solution>

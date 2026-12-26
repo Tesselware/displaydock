@@ -1,0 +1,56 @@
+# DisplayDock
+
+DisplayDock это менеджер профилей мониторов и док-станций от Tesselware Labs. Версия 0.1.0 показывает текущую конфигурацию дисплеев и локальные профили в режиме только для чтения.
+
+## Стек
+
+- C# и .NET 8
+- WPF с Fluent-подобными ресурсами Windows 11
+- `System.Windows.Forms.Screen` для read-only discovery мониторов
+- JSON в `%LOCALAPPDATA%/Tesselware Labs/DisplayDock`
+- xUnit для тестов
+
+WinUI 3 не установлен в текущей среде, поэтому MVP использует WPF. Доменный слой не зависит от WPF и может быть перенесен на WinUI 3 позже.
+
+## Запуск
+
+Требуется Windows 11 и .NET 8 SDK.
+
+```powershell
+dotnet restore DisplayDock.slnx
+dotnet run --project src/DisplayDock.App/DisplayDock.App.csproj
+```
+
+Для проверки:
+
+```powershell
+dotnet build DisplayDock.slnx --configuration Release
+dotnet test DisplayDock.slnx --configuration Release
+```
+
+Для portable-релиза:
+
+```powershell
+.\scripts\package.ps1
+.\scripts\build-installer.ps1 -SkipPackage
+```
+
+Portable ZIP появится в `release/Tesselware-DisplayDock-0.1.0-win-x64.zip`. Если Inno Setup не установлен, `build-installer.ps1` оставит исходник `installer/DisplayDock.iss` и завершится с предупреждением.
+
+## Документация
+
+- [Архитектура](docs/architecture.md)
+- [UX и UI](docs/ux-ui.md)
+- [Модель угроз](docs/threat-model.md)
+- [Roadmap](roadmap.md)
+- [Visual QA](docs/visual-qa.md)
+- [Исходный план](docs/architecture-and-ui-plan.md)
+
+## Безопасность MVP
+
+Приложение читает список мониторов и локальные JSON-файлы. Оно не применяет профили, не вызывает `SetDisplayConfig`, не меняет реестр и не требует elevation.
+
+## Лицензия и приватность
+
+Проект распространяется по [MIT License](LICENSE). Детали локального хранения описаны в [PRIVACY.md](PRIVACY.md).
+

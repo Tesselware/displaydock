@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>DisplayDock</AssemblyName>
+    <RootNamespace>DisplayDock.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DisplayDock.Core\DisplayDock.Core.csproj" />
+    <ProjectReference Include="..\DisplayDock.Infrastructure\DisplayDock.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

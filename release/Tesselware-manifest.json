@@ -1,0 +1,21 @@
+{
+  "brand": "Tesselware Labs",
+  "product": "07-displaydock",
+  "version": "0.1.0",
+  "platform": "win-x64",
+  "artifacts": [
+    {
+      "kind": "portable-zip",
+      "path": "release\\Tesselware-DisplayDock-0.1.0-win-x64.zip",
+      "sha256": "E591DD2CE4717ED5C882D500D25B77645700DEEDF302EC6EFFB224BCFF5B9357",
+      "bytes": 89709932
+    },
+    {
+      "kind": "installer-exe",
+      "path": "release\\installer\\Tesselware-DisplayDock-0.1.0-Setup.exe",
+      "sha256": "A452C08A6470443CE417D6589893541D9A637FE462D8DA405BD12E48C01FD375",
+      "bytes": 51074833
+    }
+  ],
+  "generatedAt": "2026-12-26T04:08:57.6667231Z"
+}

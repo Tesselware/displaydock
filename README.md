@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Tesselware/.github/main/assets/tesselware-mark.svg" width="72" alt="Tesselware" />
+</p>
 # DisplayDock
 [Product page](https://tesselware.github.io/site/apps/displaydock/) · [Latest release](https://github.com/Tesselware/displaydock/releases/latest) · [Actions](https://github.com/Tesselware/displaydock/actions)
 

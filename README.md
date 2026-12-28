@@ -1,4 +1,6 @@
 # DisplayDock
+[Product page](https://tesselware.github.io/site/apps/displaydock/) · [Latest release](https://github.com/Tesselware/displaydock/releases/latest) · [Actions](https://github.com/Tesselware/displaydock/actions)
+
 
 DisplayDock это менеджер профилей мониторов и док-станций от Tesselware Labs. Версия 0.1.0 показывает текущую конфигурацию дисплеев и локальные профили в режиме только для чтения.
 
@@ -53,4 +55,5 @@ Portable ZIP появится в `release/Tesselware-DisplayDock-0.1.0-win-x64.z
 ## Лицензия и приватность
 
 Проект распространяется по [MIT License](LICENSE). Детали локального хранения описаны в [PRIVACY.md](PRIVACY.md).
+
 

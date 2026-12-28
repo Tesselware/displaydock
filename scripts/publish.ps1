@@ -28,13 +28,13 @@ $arguments = @(
     '--self-contained', $SelfContained,
     '--output', $publishDirectory,
     '--nologo',
-    '/p:Version=0.1.0',
-    '/p:AssemblyVersion=0.1.0.0',
-    '/p:FileVersion=0.1.0.0',
-    '/p:InformationalVersion=0.1.0'
+    '/p:Version=0.2.0',
+    '/p:AssemblyVersion=0.2.0.0',
+    '/p:FileVersion=0.2.0.0',
+    '/p:InformationalVersion=0.2.0'
 )
 
-Write-Host "Publishing DisplayDock 0.1.0 for $Runtime to $publishDirectory"
+Write-Host "Publishing DisplayDock 0.2.0 for $Runtime to $publishDirectory"
 & dotnet @arguments
 if ($LASTEXITCODE -ne 0) {
     throw "dotnet publish failed with exit code $LASTEXITCODE"
@@ -43,7 +43,7 @@ if ($LASTEXITCODE -ne 0) {
 $metadata = [ordered]@{
     product = 'DisplayDock'
     publisher = 'Tesselware Labs'
-    version = '0.1.0'
+    version = '0.2.0'
     runtime = $Runtime
     configuration = $Configuration
     selfContained = [bool]::Parse($SelfContained)
@@ -53,3 +53,4 @@ $metadata = [ordered]@{
 $metadataPath = Join-Path $publishDirectory 'release-metadata.json'
 $metadata | ConvertTo-Json | Set-Content -LiteralPath $metadataPath -Encoding utf8
 Write-Host "Publish complete: $publishDirectory"
+

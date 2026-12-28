@@ -1,5 +1,5 @@
 #define MyAppName "DisplayDock"
-#define MyAppVersion "0.1.0"
+#define MyAppVersion "0.2.0"
 #define MyAppPublisher "Tesselware Labs"
 #define MyAppExeName "DisplayDock.exe"
 #define PublishDir "..\release\publish\win-x64"
@@ -16,11 +16,11 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 OutputDir=..\release\installer
-OutputBaseFilename=Tesselware-DisplayDock-0.1.0-Setup
+OutputBaseFilename=Tesselware-DisplayDock-0.2.0-Setup
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
-VersionInfoVersion=0.1.0.0
+VersionInfoVersion=0.2.0.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoProductName={#MyAppName}
 VersionInfoProductVersion={#MyAppVersion}
@@ -35,3 +35,4 @@ Name: "{userdesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "Запустить DisplayDock"; Flags: nowait postinstall skipifsilent
+

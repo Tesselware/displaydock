@@ -5,12 +5,15 @@
 *.suo
 TestResults/
 release/publish/
-release/DisplayDock-0.1.0-win-x64/
+release/DisplayDock-0.2.0-win-x64/
 release/installer/
 release/*.zip
+release/DisplayDock-0.1.0-win-x64/
+*.log
 
 release/**/*.zip
 release/**/*.exe
 artifacts/**/*.zip
 artifacts/**/*.exe
+
 

@@ -9,6 +9,10 @@
         Background="{DynamicResource WindowBackgroundBrush}"
         FontFamily="Segoe UI"
         Foreground="{DynamicResource TextPrimaryBrush}">
+    <Window.InputBindings>
+        <KeyBinding Key="D" Modifiers="Control+Shift" Command="{Binding ScanCommand}" />
+        <KeyBinding Key="Z" Modifiers="Control+Shift" Command="{Binding UndoLastApplyCommand}" />
+    </Window.InputBindings>
     <Grid x:Name="RootLayout">
         <Grid.RowDefinitions>
             <RowDefinition Height="86" />
@@ -57,7 +61,7 @@
                     <Button Content="Сканировать"
                             Command="{Binding ScanCommand}"
                             Style="{StaticResource PrimaryButtonStyle}"
-                            ToolTip="Обновить список мониторов в режиме только для чтения" />
+                            ToolTip="Обновить список мониторов без изменения конфигурации" />
                 </StackPanel>
             </Grid>
         </Border>
@@ -108,7 +112,7 @@
                                 Background="{DynamicResource AccentSubtleBrush}"
                                 CornerRadius="8"
                                 Padding="10,8">
-                            <TextBlock Text="Только просмотр"
+                            <TextBlock Text="Preview + undo"
                                        FontSize="12"
                                        FontWeight="SemiBold"
                                        Foreground="{DynamicResource NavigationSelectedForegroundBrush}" />
@@ -155,11 +159,11 @@
                                 CornerRadius="10"
                                 Padding="12">
                             <StackPanel>
-                                <TextBlock Text="Безопасная граница MVP"
+                                <TextBlock Text="Безопасная граница"
                                            FontSize="11"
                                            FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextSecondaryBrush}" />
-                                <TextBlock Text="DisplayDock читает конфигурацию Windows и не применяет изменения."
+                                <TextBlock Text="Изменения показываются в preview, сохраняются в истории и могут быть отменены."
                                            Margin="0,6,0,0"
                                            TextWrapping="Wrap"
                                            FontSize="11"
@@ -178,6 +182,7 @@
                           Padding="0">
                 <Grid Margin="38,30,44,44">
                     <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
@@ -242,7 +247,7 @@
                                                        HorizontalAlignment="Center"
                                                        FontSize="31"
                                                        Foreground="{DynamicResource AccentBrush}" />
-                                            <TextBlock Text="read-only"
+                                            <TextBlock Text="safe apply"
                                                        Margin="0,4,0,0"
                                                        FontSize="10"
                                                        Foreground="{DynamicResource NavigationSelectedForegroundBrush}" />
@@ -429,11 +434,15 @@
                                            FontSize="13"
                                            Foreground="{DynamicResource TextSecondaryBrush}" />
                             </StackPanel>
-                            <Button Grid.Column="1"
-                                    Content="Обновить"
-                                    Command="{Binding RefreshProfilesCommand}"
-                                    HorizontalAlignment="Right"
-                                    Style="{StaticResource AppButtonStyle}" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="Сохранить текущую схему"
+                                        Command="{Binding SaveCurrentProfileCommand}"
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        Margin="0,0,10,0" />
+                                <Button Content="Обновить"
+                                        Command="{Binding RefreshProfilesCommand}"
+                                        Style="{StaticResource AppButtonStyle}" />
+                            </StackPanel>
                         </Grid>
                         <Border Grid.Row="1"
                                 Margin="0,20,0,0"
@@ -461,6 +470,7 @@
                                                 <ColumnDefinition Width="2*" />
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <StackPanel Grid.Column="0">
                                                 <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" />
@@ -486,6 +496,19 @@
                                                            FontWeight="SemiBold"
                                                            Foreground="{DynamicResource NavigationSelectedForegroundBrush}" />
                                             </Border>
+                                            <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center">
+                                                <Button Content="Применить"
+                                                        Command="{Binding DataContext.ApplyProfileCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding Id}"
+                                                        Style="{StaticResource PrimaryButtonStyle}"
+                                                        Padding="12,8" />
+                                                <Button Content="Удалить"
+                                                        Command="{Binding DataContext.DeleteProfileCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding Id}"
+                                                        Style="{StaticResource AppButtonStyle}"
+                                                        Padding="12,8"
+                                                        Margin="8,0,0,0" />
+                                            </StackPanel>
                                         </Grid>
                                     </Border>
                                 </DataTemplate>
@@ -576,7 +599,75 @@
                         </Border>
                     </Grid>
 
-                    <Grid Grid.Row="3" Visibility="{Binding IsSettingsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Grid Grid.Row="3" Visibility="{Binding IsHistoryVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="История применения" FontSize="22" FontWeight="SemiBold" />
+                                <TextBlock Text="Последние изменения конфигурации и доступный undo."
+                                           Margin="0,6,0,0"
+                                           FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                            <Button Grid.Column="1"
+                                    Content="Отменить последнее"
+                                    Command="{Binding UndoLastApplyCommand}"
+                                    Style="{StaticResource AppButtonStyle}"
+                                    HorizontalAlignment="Right" />
+                        </Grid>
+                        <ItemsControl Grid.Row="1" ItemsSource="{Binding History}" Margin="0,22,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{DynamicResource SurfaceBrush}"
+                                            BorderBrush="{DynamicResource BorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="12"
+                                            Padding="18"
+                                            Margin="0,0,0,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0"
+                                                    Background="{DynamicResource AccentSubtleBrush}"
+                                                    CornerRadius="7"
+                                                    Padding="9,7"
+                                                    Margin="0,0,14,0">
+                                                <TextBlock Text="{Binding OutcomeLabel}"
+                                                           FontSize="11"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource NavigationSelectedForegroundBrush}" />
+                                            </Border>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="{Binding ProfileName}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Message}"
+                                                           Margin="0,4,0,0"
+                                                           FontSize="12"
+                                                           TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2"
+                                                       Text="{Binding TimestampLabel}"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource TextMutedBrush}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+
+                    <Grid Grid.Row="4" Visibility="{Binding IsSettingsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
@@ -623,13 +714,22 @@
                                 CornerRadius="12"
                                 Padding="20">
                             <StackPanel>
-                                <TextBlock Text="Режим работы MVP" FontSize="15" FontWeight="SemiBold" />
-                                <TextBlock Text="Сканирование дисплеев работает в режиме только для чтения. Применение профилей, изменение разрешения и управление док-станциями пока отключены."
+                                <TextBlock Text="Применение профилей" FontSize="15" FontWeight="SemiBold" />
+                                <TextBlock Text="Перед изменением Windows показывает preview. Перед применением создается запись в истории, а последнее успешное изменение можно отменить."
                                            Margin="0,7,0,0"
                                            TextWrapping="Wrap"
                                            FontSize="12"
                                            LineHeight="18"
                                            Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <Button Content="{Binding ApplySafetyLabel}"
+                                        Command="{Binding ToggleConfirmBeforeApplyCommand}"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,14,0,0"
+                                        Style="{StaticResource AppButtonStyle}" />
+                                <TextBlock Text="Ctrl+Shift+D запускает scan, Ctrl+Shift+Z отменяет последнее применение."
+                                           Margin="0,10,0,0"
+                                           FontSize="11"
+                                           Foreground="{DynamicResource TextMutedBrush}" />
                             </StackPanel>
                         </Border>
                     </Grid>

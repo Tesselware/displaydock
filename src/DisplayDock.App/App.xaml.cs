@@ -15,7 +15,9 @@ public partial class App : Application
         var viewModel = new MainViewModel(
             new WindowsDisplayProbe(),
             new JsonProfileStore(),
-            new JsonSettingsStore());
+            new JsonHistoryStore(),
+            new JsonSettingsStore(),
+            new WindowsDisplayConfigurator());
 
         var window = new MainWindow
         {
@@ -31,6 +33,41 @@ public partial class App : Application
 
         MainWindow = window;
         viewModel.ThemeRequested += (_, isDark) => ApplyTheme(isDark);
+        viewModel.ProfileNameRequested += () =>
+        {
+            var dialog = new ProfileNameDialog
+            {
+                Owner = window
+            };
+            return Task.FromResult(dialog.ShowDialog() == true ? dialog.ProfileName : null);
+        };
+        viewModel.ApplyConfirmationRequested += (profile, preview) =>
+        {
+            var dialog = new ApplyPreviewDialog(profile, preview)
+            {
+                Owner = window
+            };
+            return Task.FromResult(dialog.ShowDialog() == true);
+        };
+        viewModel.FirstRunRequested += () =>
+        {
+            var dialog = new OnboardingDialog
+            {
+                Owner = window
+            };
+            dialog.ShowDialog();
+            return Task.CompletedTask;
+        };
+        viewModel.DeleteConfirmationRequested += profile =>
+        {
+            var result = MessageBox.Show(
+                window,
+                $"Удалить профиль «{profile.Name}»? Это действие уберет только локальную запись профиля.",
+                "Удаление профиля",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+            return Task.FromResult(result == MessageBoxResult.Yes);
+        };
         window.Show();
 
         _ = viewModel.InitializeAsync();

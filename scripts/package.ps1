@@ -14,8 +14,8 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $publishScript = Join-Path $PSScriptRoot 'publish.ps1'
 $publishDirectory = Join-Path $projectRoot "release\publish\$Runtime"
-$packageDirectory = Join-Path $projectRoot "release\DisplayDock-0.1.0-$Runtime"
-$zipPath = Join-Path $projectRoot "release\Tesselware-DisplayDock-0.1.0-$Runtime.zip"
+$packageDirectory = Join-Path $projectRoot "release\DisplayDock-0.2.0-$Runtime"
+$zipPath = Join-Path $projectRoot "release\Tesselware-DisplayDock-0.2.0-$Runtime.zip"
 
 if (-not $SkipPublish) {
     & $publishScript -Configuration $Configuration -Runtime $Runtime -SelfContained $SelfContained
@@ -46,3 +46,4 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
     [System.IO.Compression.CompressionLevel]::Fastest,
     $false)
 Write-Host "Portable package created: $zipPath"
+
